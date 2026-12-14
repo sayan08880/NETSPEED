@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,9 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
+
 <body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
   <div class="app">
-    <div class="container">
+    <main class="glass-panel">
       <header class="header">
         <div class="logo">NETSPEED</div>
         <div class="version">WEB 1.1 · CLIENT</div>
@@ -19,18 +25,22 @@
 
       <div id="status" class="status">READY TO TEST YOUR CONNECTION</div>
 
-      <div class="speed-grid">
-        <div class="card">
-          <div class="card-title" style="color:#32A7FF">DOWNLOAD</div>
-          <div id="download" class="card-value">--</div>
-        </div>
-        <div class="card">
-          <div class="card-title" style="color:#A78BFA">UPLOAD</div>
-          <div id="upload" class="card-value">--</div>
-        </div>
+      <div id="progress-wrap" class="progress-wrap" hidden>
+        <div class="progress-bar"></div>
       </div>
 
-      <div class="detail-grid">
+      <section class="speed-grid">
+        <div class="card card-down">
+          <div class="card-title">DOWNLOAD</div>
+          <div id="download" class="card-value">--</div>
+        </div>
+        <div class="card card-up">
+          <div class="card-title">UPLOAD</div>
+          <div id="upload" class="card-value">--</div>
+        </div>
+      </section>
+
+      <section class="detail-grid">
         <div class="small-card">
           <div class="small-title">PING</div>
           <div id="ping" class="small-value">--</div>
@@ -39,9 +49,9 @@
           <div class="small-title">JITTER</div>
           <div id="jitter" class="small-value">--</div>
         </div>
-      </div>
+      </section>
 
-      <div class="network-card">
+      <section class="network-card">
         <div class="network-row">
           <span class="network-label">ISP</span>
           <span id="isp" class="network-value">--</span>
@@ -56,23 +66,18 @@
           <span class="network-label">LOCATION</span>
           <span id="location" class="network-value">--</span>
         </div>
-      </div>
-
-      <div id="progress-wrap" class="progress-wrap" hidden>
-        <div class="progress-bar"></div>
-      </div>
+      </section>
 
       <div class="actions">
         <button id="btn-test" class="btn btn-primary">START TEST</button>
         <button id="btn-live" class="btn btn-secondary">LIVE TEST</button>
       </div>
 
-      <footer class="footer">
-        CREATED BY SAYAN MAHALANABISH
-      </footer>
-    </div>
+      <footer class="footer">CREATED BY SAYAN MAHALANABISH</footer>
+    </main>
   </div>
 
   <script src="/static/app.js"></script>
 </body>
+
 </html>
